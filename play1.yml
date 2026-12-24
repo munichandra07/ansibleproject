@@ -1,0 +1,9 @@
+---
+- name: muni
+  hosts: localhost
+  become: true
+
+  tasks: 
+   - name: tasks
+     debug:
+      msg: "This is tested to check git"
