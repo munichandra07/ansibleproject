@@ -1,0 +1,12 @@
+---
+- name: Play to demonstrate jinja2  template
+  hosts: localhost
+  become: true
+  vars:
+    cname: Bangalore
+  tasks: 
+    - name: Use template to generate /etc/mounted
+      template:
+       src: templates/motd.j2
+       dest: /etc/motd
+...

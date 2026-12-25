@@ -1,0 +1,19 @@
+---
+- name: To install httpd or nfs
+  hosts: all
+  become: true
+  gather_facts: true
+  
+  vars_files: host_vars/variable.yml
+  tasks:
+   - name: To install httpd if the environ is prod
+     ansible.builtin.package:
+      name: httpd
+      state: latest
+     when: environ in ['prod']
+   - name: To install nfs-utils if the environ is test or prod
+     ansible.builtin.package:
+      name: nginx
+      state: latest
+     when: environ in ['test', 'dev']
+...

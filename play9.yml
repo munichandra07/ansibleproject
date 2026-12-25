@@ -1,0 +1,28 @@
+---
+- name: demonstrate lineinfile module
+  hosts: localhost
+  become: true
+  remote_user: root
+  become_user: root
+  tasks:
+    - name: task to insert after rahul in /home/ansible/names.txt file
+      ansible.builtin.lineinfile:
+       path: /home/ansible/names.txt
+       insertafter: ^rahul
+       line: "hari"
+       backup: yes
+
+    - name: task to insert before rahul in /home/ansible/names.txt file
+      ansible.builtin.lineinfile:
+       path: /home/ansible/names.txt
+       insertbefore: ^rahul
+       line: "krish"
+       backup: yes
+...
+
+
+
+
+
+
+

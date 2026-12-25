@@ -1,0 +1,15 @@
+---
+- name:
+  hosts: localhost
+
+  vars:
+   pkgs:
+    - httpd
+    - vim
+    - wget
+    - nfs-utils
+  tasks:
+  - name: demonstrate loop
+    debug:
+     msg: "{{item}}"
+    loop: "{{pkgs}}"

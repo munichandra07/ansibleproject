@@ -1,0 +1,21 @@
+---
+- name: Play to create a group and then User
+  hosts: test
+  gather_facts: false
+  become: true
+  become_user: root
+  tasks:
+   - name: Task1- create a group
+     ansible.builtin.group:
+       name: test
+       state: present
+
+   - name: Task2- create a user and add the above created group as primary
+     ansible.builtin.user:
+       name: carl
+       group:  test
+       comment: carl for test project
+       state: present
+       password: $6$07$j9AIPQE/IT6MOFjO998v.S7PpUvyEZj5IdNjzCN205.mvr.dgSjeswb9eZYU1jO5tT0yNUkwWZsOlyihcy.xa.
+
+...

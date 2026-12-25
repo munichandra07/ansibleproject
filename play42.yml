@@ -1,0 +1,22 @@
+---
+- name: magocal variable
+  hosts: all
+  gather_facts: false
+
+  tasks:
+   - name: print hosts and groups
+     debug:
+      msg: "i am from web or db"
+     when: >
+      'web' in group_names
+       or 'db' in group_names
+...
+       
+#- "server is: {{inventory_hostname}}"
+# - "server is: {{group_names}}"
+# group_names is an ansible magic varible containing inventory groups to which the host belong
+
+
+
+
+

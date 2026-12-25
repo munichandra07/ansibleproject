@@ -1,0 +1,21 @@
+---
+- name: Play to create a multiple users with loop control
+  hosts: localhost
+  become: true
+  remote_user: ansible
+  vars_files: 
+    - vars/trainees.yml
+    
+  tasks:
+   - name: create users with loop structure
+     ansible.builtin.user:
+      name: "{{ user.name }}"
+      comment: "{{ user.gecos }}"
+      shell: "{{ user.shell|default('/bin/bash') }}"
+      password: "{{ passs | password_hash('sha512') }}"
+      state: present 
+     loop: "{{ trainees }}"
+     loop_control:
+      loop_var: user
+      pause: 5
+...

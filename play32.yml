@@ -1,0 +1,111 @@
+---
+#This is in Server Side
+- name: Install NFS Server and Client Configuration
+  hosts: localhost
+  gather_facts: false
+  become: true
+
+  vars:
+   service:
+   - nfs-utils
+   - firewalld
+   dir: /export
+   expfile: /etc/exports
+   nfs: nfs-server
+   fstab: /etc/fstab
+
+  tasks:
+   - name: Install NFS Server Package
+     ansible.builtin.dnf:
+      name: "{{service}}"
+      state: latest
+
+   - name: Create a Directory
+     ansible.builtin.file:
+      name: "{{dir}}"
+      state: directory
+      mode: "0766"
+
+   - name: Configure /export
+     ansible.builtin.lineinfile:
+      path: "{{expfile}}"
+      line: /export   192.168.1.39(rw,sync) 
+
+   - name: add line
+     lineinfile:
+      path: "{{expfile}}"
+      insertafter: ^/export
+      line: /export   192.168.1.45(rw,sync)
+   - name: To export filesystem
+     command:
+      cmd: exportfs -ra
+
+   - name: Configure NFS Service
+     ansible.builtin.systemd_service:
+      name: "{{nfs}}"
+      state: started
+      enabled: yes
+
+   - name: Start Firewalld
+     ansible.builtin.systemd:
+      name: firewalld
+      state: started
+      enabled: yes
+
+   - name: To add NFS to Firewall
+     ansible.posix.firewalld:
+      service: nfs
+      permanent: true
+      immediate: true
+      state: enabled
+
+   - name: To add NFS to Firewall
+     ansible.posix.firewalld:
+      service: rpc-bind
+      permanent: true
+      immediate: true
+      state: enabled
+
+   - name: To add NFS to Firewall
+     ansible.posix.firewalld:
+      service: mountd
+      permanent: true
+      immediate: true
+      state: enabled
+
+#This is in Client Side 
+- name: IN Client Side
+  hosts: [rahul, tharun]
+  gather_facts: false
+  become: true
+  tasks:
+   - name: Install NFS in Client
+     ansible.builtin.dnf:
+      name: 
+       - nfs-utils
+       - firewalld
+      state: latest
+
+   - name: Create a mount point in Client
+     ansible.builtin.file:
+      path: /muni
+      state: directory
+      mode: '0766'
+
+   - name: To mount the /export in /climnt
+     ansible.builtin.mount:
+      path: /climnt
+      src: 192.168.1.44:/export
+      fstype: nfs
+      state: mounted
+
+   - name: To add persistent
+     ansible.builtin.mount:
+      path: /climnt
+      src: 192.168.1.44:/export
+      fstype: nfs
+      opts: defaults,_netdev
+      state: mounted
+...
+
+

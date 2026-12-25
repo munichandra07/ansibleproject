@@ -1,0 +1,18 @@
+---
+- name: demonstrate varibles in ansible playbook
+  hosts: localhost
+
+  vars_files: 
+    - vars/info.yml
+  tasks:
+    - name: varibles printing 
+      ansible.builtin.debug: 
+        msg: "varibles are city={{city}} and country={{country}} state={{state}}"
+...
+
+
+
+
+
+
+

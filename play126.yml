@@ -1,0 +1,10 @@
+---
+- name: demonstrate about muni
+  hosts: localhosts
+  become: true
+  gather_facts: false
+  tasks:
+  - name: demonstarte something 
+    ansible.builtin.dnf:
+     name: 
+     

@@ -1,0 +1,18 @@
+---
+- name: Play to Demonstarte stat module
+  hosts: localhost
+  become: true
+  vars:
+   fname: /etc/passwd1
+  tasks:
+  - name: work with stat module 
+    stat:
+     path: "{{ fname }}"
+    register: out
+  - name: Display the stat output
+    debug:
+     msg: "'File {{ fname }} not exits"
+#    when: out.stat.exists
+    when: not out.stat.exists
+
+...

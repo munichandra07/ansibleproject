@@ -1,0 +1,19 @@
+---
+- name: demonstrate wait_for_connection module
+  hosts: rahul
+  gather_facts: false
+
+
+  tasks:
+   - name: wait untill server as reachable
+     ansible.builtin.wait_for_connection:
+      delay: 10
+      sleep: 5
+      timeout: 300
+      connect_timeout: 10
+
+   - name: display sucess message
+     ansible.builtin.debug:
+      msg: "server is reachable continuing execution"
+...
+

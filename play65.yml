@@ -1,0 +1,22 @@
+---
+- name: Demonstarte magic varible
+  hosts: [web,db]
+  become: true
+  gather_facts: true
+  tasks:
+   - name: print the hostgroup
+     debug:
+       var: groups
+       
+   - name: print the host_name
+     debug:
+      var: group_names
+    
+   - name: print the inventory_hostname
+     debug:
+       var: inventory_hostname
+
+   - name: print the magic varibles
+     debug:
+        var:hostvars
+...

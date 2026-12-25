@@ -1,0 +1,39 @@
+---
+- name: demonstrate group vars
+  hosts: [web, db]
+  become: yes
+  gather_facts: false
+  vars_files:
+   - group_vars/web.yml
+   - host_vars/db.yml
+  tasks:
+   - name: print varibles
+     ansible.builtin.debug:
+      msg: 
+       - "username is uname: {{uname}}"
+...
+  hosts: [web, db]
+  gather_facts: false    
+  become: ture
+  vars_files:
+   - group_vars/web.yml
+   - host_vars/db.yml
+
+  tasks:  
+   - name: print varibles
+     ansible.builtin.debug:
+     msg:
+      - "username: {{uname}}"
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,13 @@
+---
+- name: Demonstarte shell module this is used execute a shell command
+  hosts: localhost
+  become: true
+  tasks:
+  - name: task to execute a shell command
+    shell: vgs
+    register: out
+  - name: print the output
+    debug:
+     msg: "{{out.stdout_lines}}"
+...
+#shell module runs command via shell by default /bin/sh it supports pipe redirecting shell features running command using shell modules there might be a risk of 

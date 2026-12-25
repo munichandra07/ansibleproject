@@ -1,0 +1,38 @@
+---
+- name: Play to create a multiple users with loop control
+  hosts: localhost
+  become: true
+  remote_user: ansible
+  vars_files: 
+    - vars/trainees.yml
+    
+  tasks:
+   - name: manage users with status
+     user:
+      name: "{{item.name}}"
+      comment: "{{item.gecos}}"
+      shell: "{{item.shell|default('/bin/bash')}}"
+      password: "{{ passs | password_hash('sha512') }}"
+      state: present
+     loop: "{{trainees}}"
+     when: item.status == 'active'
+   
+   - name: delete user when status is inactive
+     user:
+      name: "{{item.name}}"
+      state: absent
+     loop: "{{trainees}}"
+     when: item.status == 'inactive' 
+...   
+
+#To change item to user name
+#loop_control: 
+# loop_var: username
+#loop_control allows you to customize loop behavior
+#By default, ansible user 'item'. You can cheange this using loop_var
+#In above play, username replace the default 'item' variable
+#other useful option
+#loop_var: Changes the loop varaiable name
+#index_var: store the loop variable name
+#label: Customize display iteration labels
+#pause: pause between iterations

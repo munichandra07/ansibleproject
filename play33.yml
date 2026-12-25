@@ -1,0 +1,25 @@
+---
+- name: user and Group Management
+  hosts: localhost
+  become: true
+  become_user: root
+  remote_user: ansible
+  gather_facts: false
+
+  vars_files:
+    - vars/password.yml
+
+  vars_prompt:
+    - name: uname 
+      prompt: "Enter the Username"
+      private: false
+  
+
+  tasks:
+  - name: Create a User
+    ansible.builtin.user:
+      name: "{{uname}}"
+      state: present
+      password: "{{password | password_hash('sha512') }}"
+      update_password: on_create
+...

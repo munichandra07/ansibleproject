@@ -1,0 +1,26 @@
+---
+#variables defained in the Playbook calles Playbook Variables.
+- name: Demonstrate Nested Variables in Ansible
+  hosts: localhost
+  gather_facts: false
+  vars:
+    server:
+      hostname: mappserver01
+      network:
+        ip_address: 192.168.1.44
+        gateway: 192.168.1.1
+        storage: 
+          disk: /dev/sdc
+          vg_name: datavg
+          lv_name: datalv
+          
+  tasks:
+    - name: Display server details
+      ansible.builtin.debug:
+        msg:
+          - "Hostname: {{server.hostname}}"
+          - "IP Address: {{server.network.ip_address}}"
+          - "Gway: {{server.network.gateway}}"
+          - "VG Name: {{server.network.storage.vg_name}}"
+          - "LV Name: {{server.network.storage.lv_name}}"
+...

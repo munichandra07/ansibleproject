@@ -1,0 +1,12 @@
+---
+- name: Jinja2 Demo - using for loop in jinja2 template
+  hosts: localhost
+  become: true
+  vars_files:
+    - j2user_list.yml
+  tasks:
+    - name: Take the userlist into a text file
+      template:
+        src: templates/j2user_list.j2
+        dest: files/j2user_list.txt
+...

@@ -1,0 +1,26 @@
+---
+- name: Create a user and passwd
+  hosts: localhost
+  gather_facts: false
+  become: true
+
+  vars_files:
+    - vars/passwords.yml
+
+  vars_prompt:
+    - name: uname
+      prompt: "Enter the user Name"
+      private: no
+    - name: shell
+      prompt: "Enter your shell"
+      default: /bin/bash
+      private: no
+
+  tasks:
+    - name: Create user
+      ansible.builtin.user:
+        name: "{{ uname }}"
+        comment: "User created by Ansible"
+        shell: "{{ shell }}"
+        password: "{{ password | password_hash('sha512') }}"
+...

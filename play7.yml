@@ -1,0 +1,20 @@
+---
+- name: craete content in a file 
+  hosts: localhost
+  become: true
+  remote_user: root
+  become_user: root
+  tasks:
+    - name: task to create a file and add content in it.
+      ansible.builtin.lineinfile:
+       path: /home/ansible/textfile.txt
+       line: "this is text content file content"
+       create: yes
+...
+
+
+
+
+
+
+

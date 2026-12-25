@@ -1,0 +1,22 @@
+---
+- name: Demonstrate register varible
+  hosts: localhost
+  become: true
+  gather_facts: false
+  tasks:
+  - name: task1
+    ansible.builtin.command:
+     cmd: /usr/sbin/vgs
+    register: myvar
+  - name: task2
+    debug:
+     msg:
+      - "{{myvar['stdout_lines']}}"
+      - "{{myvar}}"
+      - "{{myvar.stdout_lines}}"
+...
+
+
+
+
+

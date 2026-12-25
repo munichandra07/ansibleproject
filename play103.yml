@@ -1,0 +1,27 @@
+---
+#A single play contain multiple plays
+- name: Play1
+  hosts: web
+  become: true
+  remote_user: ansible
+  tasks:
+    - name: Task to install samba
+      dnf:
+        name: samba
+        state: latest
+#End of the PLay 
+#Second Play start here
+- name: Play2
+  hosts: web
+  become: true
+  remote_user: ansible
+  tasks:
+  - name: Task to start the samba
+    systemd_service:
+      name: "{{item}}"
+      state: started
+      enabled: yes
+    loop: 
+      - smb 
+      - nmb
+...

@@ -1,0 +1,49 @@
+---
+- name: play to demonstrate synchronize
+  hosts: hemalatha
+  become: true
+  tasks:
+   - name: Test if rsync is installed in the control node
+     ansible.builtin.command: which rsync
+     register: out
+     delegate_to: localhost
+     changed_when: false
+     failed_when: false
+       
+   - name: Install rsync if its not there
+     ansible.builtin.dnf:
+      name: rsync
+      state: present
+     when: out.rc !=0
+     delegate_to: localhost
+
+   - name: Test if rsync is installed in the managed node
+     ansible.builtin.command: which rsync
+     register: out1
+     changed_when: false
+     failed_when: false
+
+   - name: Install rsync if its not there in managed node
+     ansible.builtin.dnf:
+      name: rsync
+      state: present
+     when: out1.rc !=0
+
+
+   - name: Create a /sync directory if not exits
+     ansible.builtin.file:
+      path: /sync_control
+      state: directory
+      mode: '0755'
+      owner: ansible
+      group: ansible
+     delegate_to: localhost
+
+   - name: Demonstrate synchronize module
+     ansible.builtin.synchronize:
+      src: /sync
+      dest: /sync_control/
+      mode: pull
+      recursive: true
+     become: true 
+...

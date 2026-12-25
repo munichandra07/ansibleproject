@@ -1,0 +1,22 @@
+---
+- name: using multiple filters
+  hosts: localhost
+  gather_facts: false
+
+  vars:
+   username: fusionnex
+   packages:
+    - httpd
+    - vim
+    - wget
+
+  tasks:
+   - name: demonstrate filters
+     ansible.builtin.debug:
+      msg:
+       - "Uppercase: {{ username | upper }}"
+       - "Lowercase: {{ username | lower }}"
+       - "package count: {{ packages | length }}" 
+       - "Joined packages: {{ packages | join(',') }}"
+       - "Environment: {{ environ | default('Development')}}"
+...

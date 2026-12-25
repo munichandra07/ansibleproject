@@ -1,0 +1,24 @@
+---
+- name: demonstrate varibles in ansible -directory values
+  hosts: localhost
+
+  vars:
+    employee:
+      name: naveen
+      department: cloud
+      location: banglore
+      employee_id: 1001
+
+  tasks: 
+    - name: print varibles
+      ansible.builtin.debug:
+        msg: 
+          -  "Name: {{employee.name}}"
+          -  "department: {{employee.department}}"
+          -  "location: {{employee.location}}"
+          -  "employee_id: {{ employee.employee_id}}"
+...
+
+
+
+

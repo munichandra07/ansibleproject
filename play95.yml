@@ -1,0 +1,27 @@
+---
+- name: Play to demonstrate handlers in Ansible
+  hosts: localhost
+  become: true
+  tasks:
+    - name: Include vars
+      include_vars: vars/inclvar.yml
+    - name: Install {{pkg_name2}} package
+      dnf:
+        name: "{{pkg_name2}}"
+        state: latest
+      notify: start_nfs
+    # Handler is processed with the notify statement when a change occurs in the task.
+    # If no change occurs, the handler will be ignored.
+    # When you notify the same handler multiple times, it runs only once.
+    # Handlers are invoked at the end of all tasks.
+    # They are processed in the same order they appear in the handler section,
+    # not in the order they are notified.
+    - name: Print me
+      debug:
+        msg: "Hello world"
+  handlers:
+    - name: start_nfs
+      systemd_service:
+        name: "{{ser_name}}"
+        state: started
+...

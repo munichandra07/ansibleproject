@@ -1,0 +1,19 @@
+---
+- name: when demo one
+  hosts: localhost
+  become: true
+
+
+  tasks:
+  - name: check min memory
+    ansible.builtin.debug:
+     msg: "vcpu count "
+   # when: ansible_facts['memtotal_mb'] >= 3072
+    when: ansible_facts['processor_vcpus'] >= 1
+...
+
+
+
+
+
+

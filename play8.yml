@@ -1,0 +1,37 @@
+---
+- name: demonstrate file module
+  hosts: localhost
+  become: true
+  remote_user: root
+  become_user: root
+  tasks:
+    - name: task to edit file 
+      ansible.builtin.lineinfile:
+        path: /etc/ssh/sshd_config
+        regexp: ^\#PermitRootLogin
+        line: "PermitRootLogin=No"
+        backup: yes
+
+    - name: Restart sshd service
+      ansible.builtin.systemd_service:
+        name: sshd
+        state: restarted
+...
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

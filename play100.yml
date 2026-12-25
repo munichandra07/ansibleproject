@@ -1,0 +1,24 @@
+---
+- name: Create users and assign supplementary groups
+  hosts: localhost
+  become: true
+  gather_facts: false
+  vars_files:
+    - vars/myorg_users.yml
+    - vars/user_pass1.yml
+  tasks:
+    - name: Creating groups
+      ansible.builtin.group:
+        name: "{{ 'dev' if item.job == 'developer' else 'devops' }}"
+        state: present
+      loop: "{{ users }}"
+    - name: Creating users
+      ansible.builtin.user:
+        name: "{{ item.name }}"
+        groups: "{{ 'dev' if item.job == 'developer' else 'devops' }}"
+        append: true
+        password: "{{ password | password_hash('sha512') }}"
+        update_password: on_create
+        state: present
+      loop: "{{ users }}"
+...

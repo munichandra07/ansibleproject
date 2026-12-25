@@ -1,0 +1,8 @@
+---
+- name: call the script from shell module
+  hosts: [rahul,tharun]
+  become: true
+  tasks:
+  - name: push script to remote server
+    script: /home/ansible/playbook/myscript.sh
+...

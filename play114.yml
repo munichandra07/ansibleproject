@@ -1,0 +1,17 @@
+- name: Play to demonstrate assert module
+  hosts: localhost
+  gather_facts: true
+  tasks:
+   - name: checking the hpptd is active or not 
+     ansible.builtin.command:
+      cmd : systemctl is-active httpd
+     changed_when: false
+     failed_when: false
+     register: out
+   - name: Validate conditions
+     ansible.builtin.assert:
+        that:
+          -  out.stdout == 'active' 
+        success_msg: "httpd is active"
+        fail_msg: "httpd is not active"
+...

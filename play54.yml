@@ -1,0 +1,9 @@
+---
+- name: play to demonstarte loop control strcture in ansible
+  hosts: localhost
+  tasks:
+  - name: demonstarte loop
+    debug:
+     msg: "the value is {{item}}"
+    loop: [ rahul, tharun, hari ]
+...

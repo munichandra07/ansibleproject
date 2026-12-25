@@ -1,0 +1,34 @@
+---
+- name: demonstarate  lineinfile module 
+  hosts: localhost
+  become: true
+  remote_user: root
+  become_user: ansible
+  vars:
+   class: Ansible
+   sec: devOps
+   month: december
+  tasks:
+    - name:
+      ansible.builtin.debug: 
+       msg: "i am attending the {{class}} class in the month of {{month}} from  {{sec}} section"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

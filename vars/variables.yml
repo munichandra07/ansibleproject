@@ -1,0 +1,8 @@
+uname: dbadm
+gname: dba
+
+username: muni07
+department: cloud
+environ: dev
+vardir: /samba/share
+dir_cli: /muni_share

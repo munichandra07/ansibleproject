@@ -1,0 +1,19 @@
+---
+- name: Demonstrate set_fact module
+  hosts: localhost
+  gather_facts: false
+
+  tasks:
+    - name: Create variables
+      ansible.builtin.set_fact:
+        uname: Muni
+        city: Hyderabad
+        shell: /bin/bash
+
+    - name: Display variables
+      ansible.builtin.debug:
+        msg:
+          - "Username is {{ uname }}"
+          - "City is {{ city }}"
+          - "Shell is {{ shell }}"
+...

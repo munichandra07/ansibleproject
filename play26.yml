@@ -1,0 +1,20 @@
+---
+- name: Display Linux system facts
+  hosts: [rahul, tharun]
+  gather_facts: true
+  tasks:
+   - name: Display hostname
+     ansible.builtin.debug:
+      msg: 
+        - "Host Name: {{ansible_facts.hostname}}"
+        - "OS {{ansible_facts.distribution}}"
+        - "Version {{ansible_facts.distribution_version}}"
+        - "Architecture: {{ansible_facts.architecture}}"
+        - "Total Memory: {{ansible_facts.memtotal_mb}}"
+        - "CPU Count: {{ansible_facts.processor_vcpus}}"
+        - "OS Family: {{ansible_facts.os_family}}"
+        - "kernel: {{ansible_facts.kernel}}"
+        - "FQDN: {{ansible_facts.fqdn}}"
+        - "MOunts: {{ansible_facts.mounts}}"
+        - "Devices: {{ansible_facts.devices}}"
+...

@@ -1,0 +1,21 @@
+---
+- name: play to mount dvd
+  hosts: localhost
+  become: true
+  gather_facts: false
+  tasks:
+  - name: mount dvd using mount module
+    ansible.builtin.mount:
+     src: /dev/cdrom
+     dest: /mnt
+     opts: ro
+     fstype: iso9660
+     state: present
+  - name: verify the mount
+    ansible.builtin.command:
+     cmd: df -h
+    register: out
+  - name: print the output
+    ansible.builtin.debug:
+     msg: "{{out.stdout_lines}}"
+...

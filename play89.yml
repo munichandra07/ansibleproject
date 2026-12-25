@@ -1,0 +1,16 @@
+--- 
+- name: Demonstarte include vars
+  hosts: localhost
+  become: true
+  tasks:
+  - name: Task-1 this fetch the variable for this playbooks
+    include_vars: vars/inclvar.yml
+  - name: include Tasks to install  the package
+    include_tasks: tasks/install_package.yml
+  - name: print it 
+    debug:
+     var: out
+  - name: include task to start the service 
+    include_tasks: tasks/start_service.yml
+...
+

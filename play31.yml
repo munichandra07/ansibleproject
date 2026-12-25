@@ -1,0 +1,40 @@
+---
+- name: craete a user aiadm and dozzers and develoeprs Groups add user to those groups by keeping primary group as it is 
+  hosts: rahul
+  become: true
+  become_user: root
+  remote_user: ansible
+  vars:
+    username: aiadm
+    group1: dozzers
+    group2: developers
+
+
+  vars_prompt:
+    - name: upass
+      prompt: "Enter your  password"
+      private: true
+  gather_facts: false
+
+
+  tasks:
+  - name: Create a Group
+    ansible.builtin.group:
+      name: "{{group1}}"
+      state: present
+
+
+  - name: Create a second  Group
+    ansible.builtin.group:
+      name: "{{group2}}"
+      state: present
+
+
+  - name: Create a User
+    ansible.builtin.user:
+      name: "{{username}}"
+      groups: "{{group1}},{{group2}}"
+      state: present
+      password: "{{upass | password_hash('sha512')}}"
+  
+...

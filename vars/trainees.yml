@@ -1,0 +1,31 @@
+trainees:
+ - name: lido
+   gecos: "lido user"
+   shell: /bin/bash
+   status: active
+
+ - name: larry
+   gecos: "larry developer"
+   shell: /bin/bash
+   status: inactive
+
+ - name: curley
+   gecos: "curley java developer"
+   shell: /bin/bash
+   status: active
+
+ - name: sandhill
+   gecos: "sandhill testintegrator user"
+   shell: /bin/bash
+   status: inactive
+
+ - name: bigbro
+   gecos: "big brother user"
+   shell: /bin/bash
+   status: active
+
+ - name: tejlil
+   gecos: "littel bro"
+   shell: /bin/bash
+   status: active
+passs: muni07

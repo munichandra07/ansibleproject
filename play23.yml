@@ -1,0 +1,24 @@
+---
+- name: Demonstrate register varible
+  hosts: localhost
+  become: true
+  gather_facts: false
+  tasks:
+
+  - name: create file
+    ansible.builtin.file:
+     path: /home/muni.txt
+     state: touch
+     mode: '0664'
+    register: myvar
+
+  - name: task2
+    debug:
+     msg:
+      - "{{myvar}}"
+...
+
+
+
+
+

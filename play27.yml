@@ -1,0 +1,20 @@
+---
+- name: demonstrate set_fact
+  hosts: localhost
+  connection: local 
+  gather_facts: false
+
+  tasks:
+  - name: define varibles dynamically
+    ansible.builtin.set_fact:
+     user: ansible
+     department: cloud
+     environ: prod
+
+  - name: display set facts
+    ansible.builtin.debug:
+     msg:
+      - "user name: {{user}}"
+      - "dept: {{department}}"
+      - "env: {{environ}}"
+...

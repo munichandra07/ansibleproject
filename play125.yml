@@ -1,0 +1,12 @@
+---
+- name: Demonstrate pip module
+  hosts: localhost
+  become: true
+  gather_facts: false
+
+  tasks:
+   - name: Install request python package
+     ansible.builtin.pip: 
+      requirements: /home/ansible/playbooks/files/requirements.yml
+      state: present
+...

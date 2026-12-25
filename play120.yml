@@ -1,0 +1,20 @@
+---
+- name: Play to demonstrate wait_for  module 
+  hosts: localhost
+  become: true
+  gather_facts: false
+
+  tasks:
+   - name: Display messge before waithing
+     ansible.builtin.debug:
+      msg: "Hello there.. you are about to wait a 30 sec"
+   
+   - name: Wait for 30 sec
+     ansible.builtin.wait_for:
+      timeout: 30
+
+   - name: Display message after waithing
+     ansible.builtin.debug:
+      msg: "You waaited for 30 sec"
+...
+#In ansible, you can use the ansible.builtin.wait_for module to pause pllaybook execution until a specific condition is met

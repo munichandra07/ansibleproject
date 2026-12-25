@@ -1,0 +1,6 @@
+---
+- name: call the script from shell module
+  hosts: [rahul,tharun]
+  become: true
+  tasks:
+  - name: 

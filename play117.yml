@@ -1,0 +1,31 @@
+---
+- name: Demo Play
+  hosts: localhost
+  gather_facts: false
+
+  post_tasks: 
+    - name: Post Task messages
+      debug:
+        msg: "Post task message"
+  pre_tasks: 
+    - name: Pre-Task messages
+      debug:
+        msg: "Pretask message"
+  tasks:
+    - name: Task message
+      debug:
+        msg: "Task message"
+...
+#Execution order:
+#1.Pre_tasts excutes first
+#2.tasks exectes next
+#3.post_tasks executes last
+#commanly user for validating prereruisites using assert.checking oprating system and harware requirements
+#Verifying required variables, preparing servers before deployment, performing p...
+#Actual execution Sequence:
+#Order 1: Varaible loading and fact_gathering - Prepare execution context
+#Order 2: pre_tasks - Execute prerequisite checks
+#Order 3: roles - Execute roles listed under roles:
+#Order 4: tasks - Execute main tasks
+#order 5: post_tasks - Execute post-deployment activities.
+

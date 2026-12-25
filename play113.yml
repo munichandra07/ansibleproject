@@ -1,0 +1,16 @@
+- name: Play to demonstrate assert module
+  hosts: localhost
+  gather_facts: true
+  tasks:
+    - name: Validate conditions
+      ansible.builtin.assert:
+        that:
+          - ansible_facts['proccesor_count']  >=1
+          - ansible_facts['proccesor_vcpus']  >=1
+          - ansible_facts['memtotal_mb']  <=3700
+        success_msg: "All deployment requirements passed going to install httpd"
+        fail_msg: "Deployment requirements failed"
+    - name: install httpd
+      ansible.builtin.dnf:
+        name: httpd
+        state: present

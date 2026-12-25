@@ -1,0 +1,17 @@
+---
+- name: demonstrate authorized_key module
+  hosts: localhost
+  become: true
+  gather_facts: false
+
+  vars_files: 
+    - vars/users1.yml
+    - task/
+
+  tasks:
+    - name: task to create user 
+      ansible.become.user:
+        name: "{{ item }}"
+      loop: "{{ u_config }}"
+
+    - name:  

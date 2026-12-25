@@ -1,0 +1,47 @@
+---
+- name: Install packages on remote server
+  hosts: localhost
+  become: true
+  vars:
+    pkgs:
+    - httpd
+    - firewalld
+    web_service: httpd
+    
+  remote_user: root
+  gather_facts: false
+  tasks:
+    - name: Task to install httpd packages
+      ansible.builtin.dnf:
+        name:
+         - httpd
+         - firewalld
+        state: latest
+
+    - name: copy index.html file to remote server
+      ansible.builtin.copy:
+        src: /home/ansible/index.html
+        dest: /var/www/html/index.html
+        owner: root
+        group: root
+        mode: '0644'
+
+    - name: start http service
+      ansible.builtin.systemd_service:
+        name: httpd
+        state: started
+        enabled: yes
+
+    - name: start firewalld service
+      ansible.builtin.systemd:
+        name: firewalld
+        state: started
+        enabled: yes
+        
+    - name: Task to add the port in the firewall
+      ansible.posix.firewalld:
+        service: http
+        permanent: true
+        immediate: true
+        state: enabled
+...

@@ -1,0 +1,19 @@
+---
+- name: Demonstarte error handling in ansible using block...rescue... always
+  hosts: localhost
+  become: true
+  tasks:
+    - block:
+      - name: Task to install a package
+        ansible.builtin.dnf:
+          name: mariadb1
+          state: latest
+      rescue:
+        - name: Print the rescue message
+          debug:
+            msg: "I am in resuce "
+      always:
+        - name: print always block message
+          debug:
+            msg: "I am in always"
+...

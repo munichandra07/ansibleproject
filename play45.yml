@@ -1,0 +1,13 @@
+---
+- name: demo with concatination operator
+  hosts: localhost
+  gather_fcats: false
+
+  vars:
+   app_name: payment
+   environ: production
+
+   tasks:
+   - name: combine strings
+     ansible.builtin.debug:
+      msg: "{{app_name ~ '-' ~}}"
