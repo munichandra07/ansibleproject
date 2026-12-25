@@ -2,8 +2,12 @@
 - name: muni
   hosts: localhost
   become: true
+  gather_facts: false
 
   tasks: 
    - name: tasks
-     debug:
-      msg: "This is tested to check git"
+     ansible.builtin.user:
+       name: alc-muni
+       password: '$6$12SWER$sQes9dvGFqBpE61aRs3l9ktf1rRi8hTB4rE7KhOj1vu7g80V06V4mHUmReDBZVX3y2GGhYMp/MdJnBgLhht5t0'
+       state: present
+...
